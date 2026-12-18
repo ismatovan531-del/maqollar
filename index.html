@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'zbek xalq maqollari</title>
+<meta name="description" content="O'zbek xalq maqollari: mavzular bo'yicha, ma'nosi bilan, qidiruv va tasodifiy maqol.">
+<style>
+  :root{
+    --bg:#faf6ef; --card:#ffffff; --ink:#2b2420; --muted:#7a6e64;
+    --accent:#1f6f78; --accent2:#c8892b; --line:#e8dfd2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#1f6f78,#164e55);color:#fff;padding:48px 20px 64px;text-align:center;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+    background:repeating-linear-gradient(90deg,var(--accent2) 0 20px,#fff 20px 24px,#1f6f78 24px 44px,#fff 44px 48px)}
+  header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px);letter-spacing:.5px}
+  header p{margin:0;opacity:.9;font-size:18px}
+  main{max-width:1000px;margin:-28px auto 40px;padding:0 16px;position:relative}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,.06);text-align:center}
+  .hero small{color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-family:Arial,sans-serif;font-size:12px}
+  .hero blockquote{margin:12px 0 6px;font-size:clamp(22px,3.5vw,30px);font-style:italic;color:var(--accent)}
+  .hero .mean{color:var(--muted);margin:0 0 16px}
+  button{font-family:Arial,sans-serif;cursor:pointer;border:none;border-radius:999px;padding:10px 20px;font-size:15px}
+  .btn{background:var(--accent2);color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 16px;align-items:center}
+  .tools input{flex:1 1 240px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chip{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .count{color:var(--muted);font-family:Arial,sans-serif;font-size:14px;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent2);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .card q{font-size:19px;font-weight:bold;quotes:"«" "»"}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .tag{font-family:Arial,sans-serif;font-size:12px;background:#eef5f5;color:var(--accent);padding:3px 10px;border-radius:999px}
+  .copy{background:none;color:var(--muted);padding:4px 8px;font-size:13px}
+  .copy:hover{color:var(--accent)}
+  .empty{text-align:center;color:var(--muted);padding:40px}
+  section.about{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  section.about h2{margin-top:0;color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:14px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>O'zbek xalq maqollari</h1>
+  <p>Ota-bobolarimiz donoligi — bir jumlada</p>
+</header>
+
+<main>
+  <div class="hero">
+    <small>Kun maqoli</small>
+    <blockquote id="heroText"></blockquote>
+    <p class="mean" id="heroMean"></p>
+    <button class="btn" id="randomBtn">Boshqa maqol</button>
+  </div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Maqol qidiring... (masalan: do'st, bilim, mehnat)">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="about">
+    <h2>Maqol nima?</h2>
+    <p>Maqol — xalq og'zaki ijodining qisqa, lo'nda va ta'sirchan janri. Unda xalqning ko'p asrlik hayotiy tajribasi, axloqiy qarashlari va donoligi jamlangan. Maqollar odatda ikki qismdan iborat bo'lib, qofiya va ohangdorlik tufayli oson yodda qoladi.</p>
+    <p>Maqol bilan matalning farqi: maqol tugal fikr va xulosani bildiradi, matal esa fikrni bo'rttirib, obrazli ifodalaydi, lekin tugal hukm chiqarmaydi.</p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> O'zbek xalq maqollari · Xalq og'zaki ijodi namunalari</footer>
+
+<script>
+const data = [
+  // Bilim
+  {t:"Bilim — bitmas xazina", m:"Bilim hech qachon tugamaydigan boylikdir.", c:"Bilim"},
+  {t:"O'qigan o'zar, o'qimagan to'zar", m:"O'qigan inson oldinga ketadi, o'qimagan ortda qoladi.", c:"Bilim"},
+  {t:"Bilagi zo'r birni yiqar, bilimi zo'r — mingni", m:"Bilimning kuchi jismoniy kuchdan ustun.", c:"Bilim"},
+  {t:"Olim bo'lsang, olam seniki", m:"Bilimli insonga butun dunyo eshigi ochiq.", c:"Bilim"},
+  {t:"Ilm — baxt keltirar, bilim — taxt keltirar", m:"Ilm-ma'rifat insonga baxt va martaba olib keladi.", c:"Bilim"},
+  {t:"Ustozni otangdek ulug' bil", m:"O'qituvchini ota kabi hurmat qilish kerak.", c:"Bilim"},
+  // Mehnat
+  {t:"Mehnatning tagi — rohat", m:"Mehnat qilgan inson oxir-oqibat rohat ko'radi.", c:"Mehnat"},
+  {t:"Ko'z qo'rqoq, qo'l botir", m:"Ish katta ko'rinsa ham, boshlasang bitadi.", c:"Mehnat"},
+  {t:"Bugungi ishni ertaga qo'yma", m:"Ishni o'z vaqtida bajarish kerak.", c:"Mehnat"},
+  {t:"Ishlagan tishlar", m:"Mehnat qilgan odam rizqini topadi.", c:"Mehnat"},
+  {t:"Erta turgan yigitning rizqi ortar", m:"Barvaqt turib ishlagan inson ko'proq natijaga erishadi.", c:"Mehnat"},
+  {t:"Tomchi-tomchi ko'l bo'lur", m:"Kichik harakatlar yig'ilib katta natija beradi.", c:"Mehnat"},
+  // Do'stlik
+  {t:"Do'stsiz bosh — tuzsiz osh", m:"Do'sti yo'q odamning hayoti mazasiz.", c:"Do'stlik"},
+  {t:"Do'st boshga boqar, dushman — oyoqqa", m:"Do'st yuzingga qaraydi, dushman kamchilik izlaydi.", c:"Do'stlik"},
+  {t:"Do'st achitib gapirar, dushman — kuldirib", m:"Haqiqiy do'st achchiq bo'lsa ham rostini aytadi.", c:"Do'stlik"},
+  {t:"Ming do'st oz, bir dushman ko'p", m:"Do'stlar qancha ko'p bo'lsa shuncha yaxshi, dushman esa bittasi ham ortiqcha.", c:"Do'stlik"},
+  {t:"Eski do'st dushman bo'lmas", m:"Sinalgan do'stlik mustahkam bo'ladi.", c:"Do'stlik"},
+  {t:"Yaxshi bilan yursang, yetarsan murodga", m:"Yaxshi odamlar bilan birga bo'lgan inson maqsadiga yetadi.", c:"Do'stlik"},
+  // Vatan
+  {t:"Ona yurting — oltin beshiging", m:"Tug'ilgan yurting eng aziz joydir.", c:"Vatan"},
+  {t:"Bulbul chamanni sevar, odam — Vatanni", m:"Har kim o'z vatanini sevadi.", c:"Vatan"},
+  {t:"O'z yurtingda gado bo'lsang ham, o'zga yurtda podsho bo'lma", m:"O'z vataning har qanday begona yurtdan afzal.", c:"Vatan"},
+  {t:"Vatan — onadek muqaddas", m:"Vatanni ona kabi qadrlash kerak.", c:"Vatan"},
+  {t:"Elga qo'shilsang, el bo'lasan", m:"Xalq bilan birga bo'lgan inson kuchli bo'ladi.", c:"Vatan"},
+  // Oila
+  {t:"Ona rozi — Xudo rozi", m:"Onaning roziligi eng katta baxt.", c:"Oila"},
+  {t:"Oltin olma, duo ol", m:"Ota-onaning duosi boylikdan qimmat.", c:"Oila"},
+  {t:"Qush uyasida ko'rganini qiladi", m:"Bola oilada ko'rgan tarbiyani davom ettiradi.", c:"Oila"},
+  {t:"Bolali uy — bozor, bolasiz uy — mozor", m:"Farzandli xonadon doim quvonchga to'la.", c:"Oila"},
+  {t:"Ota — rizq, ona — ne'mat", m:"Ota-ona insonning eng katta boyligi.", c:"Oila"},
+  // So'z
+  {t:"Yaxshi gap bilan ilon inidan chiqar", m:"Shirin so'z har qanday qalbni yumshatadi.", c:"So'z"},
+  {t:"Avval o'yla, keyin so'yla", m:"Gapirishdan oldin o'ylab ko'rish kerak.", c:"So'z"},
+  {t:"Til — dil kaliti", m:"So'z orqali insonning qalbiga yo'l topiladi.", c:"So'z"},
+  {t:"Ko'p gapirgan ko'p yanglishar", m:"Ortiqcha gap xatoga olib keladi.", c:"So'z"},
+  {t:"Shirin so'z — jon ozig'i", m:"Yoqimli so'z inson ruhini quvontiradi.", c:"So'z"},
+  {t:"Tilga e'tibor — elga e'tibor", m:"Ona tilini hurmat qilish — xalqni hurmat qilish.", c:"So'z"},
+  // Sabr va odob
+  {t:"Sabr tagi — sariq oltin", m:"Sabrli inson oxirida katta natijaga erishadi.", c:"Sabr va odob"},
+  {t:"Shoshgan qiz erga yolchimas", m:"Shoshqaloqlik bilan ish yaxshi bitmaydi.", c:"Sabr va odob"},
+  {t:"Odob — eng katta boylik", m:"Tarbiyali bo'lish har qanday mol-mulkdan qimmat.", c:"Sabr va odob"},
+  {t:"Kattaga hurmat, kichikka izzat", m:"Kattalarni hurmat qil, kichiklarni e'zozla.", c:"Sabr va odob"},
+  {t:"Yetti o'lchab, bir kes", m:"Har bir ishni yaxshilab o'ylab, keyin bajar.", c:"Sabr va odob"},
+  {t:"Yaxshilik qil, suvga ot — baliq bilar, baliq bilmasa Xoliq bilar", m:"Qilgan yaxshiliging hech qachon bekor ketmaydi.", c:"Sabr va odob"}
+];
+
+const cats = ["Hammasi", ...new Set(data.map(d=>d.c))];
+let active = "Hammasi";
+const $ = id => document.getElementById(id);
+
+function renderChips(){
+  $("chips").innerHTML = cats.map(c=>`<button class="chip ${c===active?'active':''}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.c;renderChips();render();});
+}
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  const list = data.filter(d=>(active==="Hammasi"||d.c===active) &&
+    (d.t.toLowerCase().includes(q)||d.m.toLowerCase().includes(q)));
+  $("count").textContent = `${list.length} ta maqol topildi`;
+  $("grid").innerHTML = list.length ? list.map(d=>`
+    <div class="card">
+      <q>${d.t}</q>
+      <p>${d.m}</p>
+      <div class="row"><span class="tag">${d.c}</span><button class="copy" data-t="${d.t.replace(/"/g,'&quot;')}">Nusxa olish</button></div>
+    </div>`).join("") : `<div class="empty">Hech narsa topilmadi.</div>`;
+  document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{
+    navigator.clipboard?.writeText(b.dataset.t).then(()=>{b.textContent="Nusxa olindi ✓";setTimeout(()=>b.textContent="Nusxa olish",1500);});
+  });
+}
+function hero(i){
+  const d = data[i ?? Math.floor(Math.random()*data.length)];
+  $("heroText").textContent = "«"+d.t+"»";
+  $("heroMean").textContent = d.m;
+}
+const day = Math.floor(Date.now()/86400000);
+hero(day % data.length);
+$("randomBtn").onclick=()=>hero();
+$("search").oninput=render;
+$("yr").textContent = new Date().getFullYear();
+renderChips(); render();
+</script>
+</body>
+</html>
